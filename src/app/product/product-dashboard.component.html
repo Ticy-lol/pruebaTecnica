@@ -1,0 +1,93 @@
+<div class="container">
+  <header class="header">
+    <h1>ProductDashboard</h1>
+    <button class="primary" (click)="openAddModal()">Agregar producto</button>
+  </header>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Precio</th>
+          <th style="width: 1%">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of products; trackBy: trackById">
+          <td>{{ p.name }}</td>
+          <td>{{ p.price | currency : "CLP" : "symbol-narrow" : "1.0-0" }}</td>
+          <td>
+            <button class="danger" (click)="remove(p.id)">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<dialog #addDialog (close)="onDialogClose()">
+  <form
+    [formGroup]="productForm"
+    method="dialog"
+    class="modal"
+    (ngSubmit)="onSubmit($event)"
+  >
+    <div class="grid">
+      <label>
+        <span>Nombre</span>
+        <input
+          type="text"
+          formControlName="name"
+          placeholder="Nombre Producto"
+        />
+        <small
+          class="error"
+          *ngIf="
+            productForm.get('name')?.touched &&
+            productForm.get('name')?.hasError('required')
+          "
+        >
+          El nombre es obligatorio
+        </small>
+      </label>
+
+      <label>
+        <span>Precio</span>
+        <input
+          type="number"
+          formControlName="price"
+          min="1"
+          placeholder="Precio"
+        />
+        <small
+          class="error"
+          *ngIf="
+            productForm.get('price')?.touched &&
+            productForm.get('price')?.hasError('min')
+          "
+        >
+          El precio debe ser mayor a 0
+        </small>
+        <small
+          class="error"
+          *ngIf="
+            productForm.get('price')?.touched &&
+            productForm.get('price')?.hasError('required')
+          "
+        >
+          El precio es obligatorio
+        </small>
+      </label>
+    </div>
+
+    <div class="actions">
+      <button value="cancel" class="danger" (click)="addDialog.close()">
+        Cerrar
+      </button>
+      <button class="primary" value="confirm" type="submit">
+        Guardar (pendiente)
+      </button>
+    </div>
+  </form>
+</dialog>
