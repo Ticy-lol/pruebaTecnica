@@ -1,0 +1,7 @@
+{
+  "products": [
+    { "id": 1, "name": "Clásico Milk Tea", "price": 3200, "stock": 12 },
+    { "id": 2, "name": "Taro Latte", "price": 3600, "stock": 8 },
+    { "id": 3, "name": "Matcha Boba", "price": 3800, "stock": 5 }
+  ]
+}
